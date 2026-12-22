@@ -1,8 +1,8 @@
-<!-- gda-readme-i18n: source=README.md sha256=6db62365af0a3ad431db701c6b0f6553ede0717295ccec53022bad9707bce230 -->
+<!-- gda-readme-i18n: source=README.md sha256=7a999a0c3e077f166daf3312bec32beb7e9795d16ea312da05d015db5ca7904a -->
 
 # gda — AI エージェント向け Godot オートメーション
 
-[![gda — AI エージェント向け Godot オートメーション](https://raw.githubusercontent.com/aigengame/godot-agent/main/assets/godot-agent-title.png)](https://aigengame.xyz/)
+[![gda — AI エージェント向け Godot オートメーション](https://raw.githubusercontent.com/aigengame/godot-agent/main/assets/godot-agent-title.png)](https://aigengame.xyz/godot-agent/)
 
 **他の言語:** [English](../README.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · **日本語**
 
@@ -26,7 +26,7 @@ CLI、同梱の Agent Skill、MCP サーバーのいずれかを通じて提供�
 - **Live** — プロジェクトごとのデーモンを通じて実行中のゲームを検査・操作します。
   ランタイムツリーと状態、入力シミュレーション、フレーム取得、ログ、エラー、パフォーマンスを扱えます。
 
-[製品概要](https://aigengame.xyz/) ·
+[製品概要](https://aigengame.xyz/godot-agent/) ·
 [CLI、Agent Skill、MCP のどれを選ぶ？](https://aigengame.xyz/godot-mcp/) ·
 [プレイ可能なデモ](https://github.com/aigengame/gallery) ·
 [PyPI](https://pypi.org/project/gda/)
@@ -74,7 +74,7 @@ AI エージェントにこう伝えるだけです:
 - **範囲を制御でき、失敗後に対応できる自動化。** タイムアウト、出力上限、型付きの失敗、
   診断情報、変更レポートにより、エージェントは何が起きたかと復旧方法を判断できます。
 
-これらの機能は[実際のゲーム制作](https://aigengame.xyz/#showcase)を通じて磨かれ、その過程は
+これらの機能は[実際のゲーム制作](https://aigengame.xyz/godot-agent/#showcase)を通じて磨かれ、その過程は
 公開されている[dogfooding の記録](https://github.com/aigengame/godot-agent/milestone/10)にまとめられています。
 
 <a id="capabilities-at-a-glance"></a>

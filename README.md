@@ -1,6 +1,6 @@
 # gda — Godot Automation for AI Agents
 
-[![gda — Godot automation for AI agents](https://raw.githubusercontent.com/aigengame/godot-agent/main/assets/godot-agent-title.png)](https://aigengame.xyz/)
+[![gda — Godot automation for AI agents](https://raw.githubusercontent.com/aigengame/godot-agent/main/assets/godot-agent-title.png)](https://aigengame.xyz/godot-agent/)
 
 **Read this in:** [简体中文](docs/README.zh-CN.md) · [Español](docs/README.es.md) · [日本語](docs/README.ja.md)
 
@@ -24,7 +24,7 @@ Two complementary modes cover this build-and-verify workflow:
 - **Live** — inspect and drive the running game through a per-project daemon: runtime
   tree and state, input simulation, frame capture, logs, errors, and performance.
 
-[Product overview](https://aigengame.xyz/) ·
+[Product overview](https://aigengame.xyz/godot-agent/) ·
 [CLI, Agent Skill, or MCP?](https://aigengame.xyz/godot-mcp/) ·
 [Playable demos](https://github.com/aigengame/gallery) ·
 [PyPI](https://pypi.org/project/gda/)
@@ -72,7 +72,7 @@ Just tell your AI agent:
   to recover.
 
 These capabilities were refined while
-[building a real game](https://aigengame.xyz/#showcase), with the work documented in a public
+[building a real game](https://aigengame.xyz/godot-agent/#showcase), with the work documented in a public
 [dogfooding record](https://github.com/aigengame/godot-agent/milestone/10).
 
 ## Capabilities at a glance

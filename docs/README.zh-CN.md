@@ -1,8 +1,8 @@
-<!-- gda-readme-i18n: source=README.md sha256=6db62365af0a3ad431db701c6b0f6553ede0717295ccec53022bad9707bce230 -->
+<!-- gda-readme-i18n: source=README.md sha256=7a999a0c3e077f166daf3312bec32beb7e9795d16ea312da05d015db5ca7904a -->
 
 # gda — 面向 AI Agent 的 Godot 自动化
 
-[![gda — 面向 AI Agent 的 Godot 自动化](https://raw.githubusercontent.com/aigengame/godot-agent/main/assets/godot-agent-title.png)](https://aigengame.xyz/zh/)
+[![gda — 面向 AI Agent 的 Godot 自动化](https://raw.githubusercontent.com/aigengame/godot-agent/main/assets/godot-agent-title.png)](https://aigengame.xyz/zh/godot-agent/)
 
 **其他语言:** [English](../README.md) · **简体中文** · [Español](README.es.md) · [日本語](README.ja.md)
 
@@ -25,7 +25,7 @@ CLI、随包附带的 Agent Skill 或 MCP server 接入，并返回 Agent 可直
 - **Live** — 通过项目级 daemon 检查并操控运行中的游戏：读取运行时场景树与状态、
   模拟输入、捕获画面、收集日志和错误以及测量性能。
 
-[产品概览](https://aigengame.xyz/zh/) ·
+[产品概览](https://aigengame.xyz/zh/godot-agent/) ·
 [CLI、Agent Skill 还是 MCP？](https://aigengame.xyz/zh/godot-mcp/) ·
 [可玩示例](https://github.com/aigengame/gallery) ·
 [PyPI](https://pypi.org/project/gda/)
@@ -68,7 +68,7 @@ CLI、随包附带的 Agent Skill 或 MCP server 接入，并返回 Agent 可直
 - **边界明确，失败后可恢复。** 超时、输出上限、类型化失败、诊断信息和变更报告，能帮助
   Agent 判断发生了什么以及如何恢复。
 
-这些能力在[真实游戏制作](https://aigengame.xyz/zh/#showcase)中持续打磨，相关过程记录在
+这些能力在[真实游戏制作](https://aigengame.xyz/zh/godot-agent/#showcase)中持续打磨，相关过程记录在
 公开的[dogfooding 记录](https://github.com/aigengame/godot-agent/milestone/10)中。
 
 <a id="capabilities-at-a-glance"></a>

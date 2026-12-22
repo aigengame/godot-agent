@@ -241,16 +241,29 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # Attach artifacts to the draft release release-please created, then
-          # publish (publishing also creates the git tag).
-          # --clobber makes the upload idempotent so "Re-run failed jobs"
-          # recovers a partial publish instead of erroring on existing
-          # assets and leaving a stranded tag-less draft (#84). Both commands
-          # are no-ops if already done, so re-running converges to published.
+          # Attach artifacts to the draft release release-please created,
+          # append the portal links footer once if missing, then publish
+          # (publishing also creates the git tag). --clobber makes the upload
+          # idempotent, and the marker guard omits --notes-file when the footer
+          # is already present, so "Re-run failed jobs" recovers a partial
+          # publish without erroring on existing assets, rewriting release
+          # notes, or leaving a stranded tag-less draft (#84).
           gh release upload "$RELEASE_TAG" dist/* --clobber --repo "$GITHUB_REPOSITORY"
+          marker="<!-- aigengame-godot-agent-portal-links -->"
+          release_body="$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json body --jq '.body // ""')"
           # --latest pins the Latest badge to this release even if an earlier
           # draft is published out of order (#87).
-          gh release edit "$RELEASE_TAG" --draft=false --latest --repo "$GITHUB_REPOSITORY"
+          if [[ "$release_body" != *"$marker"* ]]; then
+            notes_file="$(mktemp)"
+            trap 'rm -f "$notes_file"' EXIT
+            if [[ -n "$release_body" ]]; then
+              printf '%s\n\n' "$release_body" > "$notes_file"
+            fi
+            printf '%s\n\n---\n\n[Product overview & showcase](https://aigengame.xyz/godot-agent/) · [CLI, Agent Skill, or MCP?](https://aigengame.xyz/godot-mcp/)\n' "$marker" >> "$notes_file"
+            gh release edit "$RELEASE_TAG" --notes-file "$notes_file" --draft=false --latest --repo "$GITHUB_REPOSITORY"
+          else
+            gh release edit "$RELEASE_TAG" --draft=false --latest --repo "$GITHUB_REPOSITORY"
+          fi
 
   release-pr:
     name: Maintain release PR
