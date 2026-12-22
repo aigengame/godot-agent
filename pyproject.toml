@@ -1,6 +1,6 @@
 [project]
 name = "gda"
-version = "0.25.1"
+version = "0.25.0"
 description = "Godot automation for AI agents to build and verify projects through a CLI, Agent Skill, or MCP server, with structured results, headless operations, and live runtime control."
 readme = "README.md"
 authors = [
@@ -26,7 +26,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://aigengame.xyz/godot-agent/"
-"CLI, Agent Skill, or MCP?" = "https://aigengame.xyz/godot-mcp/"
+"CLI vs Agent Skill vs MCP Guide" = "https://aigengame.xyz/godot-mcp/"
 "AIGen Game Family" = "https://aigengame.xyz/"
 Repository = "https://github.com/aigengame/godot-agent"
 Issues = "https://github.com/aigengame/godot-agent/issues"

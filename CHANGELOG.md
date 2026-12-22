@@ -1,12 +1,5 @@
 # Changelog
 
-## [0.25.1](https://github.com/aigengame/godot-agent/compare/v0.25.0...v0.25.1) (2026-12-22)
-
-
-### Bug Fixes
-
-* **gda:** point package URLs, READMEs, and GitHub Releases to /godot-agent/ and /godot-mcp/ ([#1274](https://github.com/aigengame/godot-agent/issues/1274)) ([a032008](https://github.com/aigengame/godot-agent/commit/a03200876402b1015bd9e2c1d73d2e39f6b49507))
-
 ## [0.25.0](https://github.com/aigengame/godot-agent/compare/v0.24.2...v0.25.0) (2026-11-02)
 
 
