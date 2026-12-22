@@ -7,31 +7,21 @@ import subprocess
 import sys
 
 
+from tests.repo.workflow_support import workflow_job
+
+
 _ROOT = Path(__file__).parents[2]
 _WORKFLOW = _ROOT / ".github/workflows/gda-balancing.yml"
 _GDA_WORKFLOW = _ROOT / ".github/workflows/ci.yml"
 _RELEASE_WORKFLOW = _ROOT / ".github/workflows/release.yml"
 _POLICY = _ROOT / "libs/gda-balancing/tools/ci.py"
-_JOB_HEADER = re.compile(r"^  (?P<name>[A-Za-z0-9_-]+):\s*$", re.MULTILINE)
 _JOB_TIMEOUT = re.compile(r"^    timeout-minutes:\s*(?P<minutes>\d+)\s*$", re.MULTILINE)
-
-
-def _workflow_job(workflow: str, job_name: str) -> str:
-    _, jobs_marker, jobs = workflow.partition("\njobs:\n")
-    assert jobs_marker, "workflow has no jobs section"
-    matches = list(_JOB_HEADER.finditer(jobs))
-    for index, match in enumerate(matches):
-        if match.group("name") != job_name:
-            continue
-        end = matches[index + 1].start() if index + 1 < len(matches) else len(jobs)
-        return jobs[match.start() : end]
-    raise AssertionError(f"workflow job not found: {job_name}")
 
 
 def _assert_job_timeout(workflow: str, job_name: str, minutes: int) -> None:
     declared = [
         int(match.group("minutes"))
-        for match in _JOB_TIMEOUT.finditer(_workflow_job(workflow, job_name))
+        for match in _JOB_TIMEOUT.finditer(workflow_job(workflow, job_name))
     ]
     assert declared == [minutes], f"{job_name} timeout-minutes: {declared}"
 
@@ -110,11 +100,11 @@ def test_scheduled_and_manual_evidence_runs_have_isolated_non_cancelling_groups(
 
 def test_scheduled_run_uses_the_full_matrix_without_a_serial_duplicate():
     workflow = _WORKFLOW.read_text(encoding="utf-8")
-    scope = _workflow_job(workflow, "balancing-scope")
-    inventory = _workflow_job(workflow, "balancing-inventory")
-    tests = _workflow_job(workflow, "balancing-tests")
-    smoke = _workflow_job(workflow, "balancing-smoke")
-    required = _workflow_job(workflow, "balancing-required")
+    scope = workflow_job(workflow, "balancing-scope")
+    inventory = workflow_job(workflow, "balancing-inventory")
+    tests = workflow_job(workflow, "balancing-tests")
+    smoke = workflow_job(workflow, "balancing-smoke")
+    required = workflow_job(workflow, "balancing-required")
 
     assert "EVENT_NAME: ${{ github.event_name }}" in scope
     assert '[ "$EVENT_NAME" = "pull_request" ] || [ "$EVENT_NAME" = "push" ]' in scope
@@ -137,7 +127,7 @@ def test_workflow_derives_shards_budgets_and_smoke_paths_from_policy():
     action = (_ROOT / ".github/actions/setup-python-env/action.yml").read_text(
         encoding="utf-8"
     )
-    scope_job = _workflow_job(workflow, "balancing-scope")
+    scope_job = workflow_job(workflow, "balancing-scope")
 
     assert "required-test-shards" in workflow
     assert "process-timeout required" in workflow
