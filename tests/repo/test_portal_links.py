@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tomllib
+from urllib.parse import urlsplit
 
 import pytest
 
@@ -144,17 +145,29 @@ def test_pyproject_urls_route_to_dedicated_portal_pages_within_pypi_limits():
     data = tomllib.loads(PYPROJECT.read_text(encoding="utf-8"))
     urls: dict[str, str] = data["project"]["urls"]
 
+    # Core Metadata serializes each entry as `Project-URL: <label>, <url>` and
+    # PyPI Warehouse splits on the first comma; a comma in the label shifts the
+    # tail of the label into the URL field and causes a 400 Bad Request upload error.
+    for label, url in urls.items():
+        assert len(label) <= 32, f"PyPI Project-URL label exceeds 32 chars: {label!r}"
+        assert "," not in label, (
+            f"PyPI Project-URL label must not contain commas: {label!r}"
+        )
+        parsed_label, _, parsed_url = f"{label}, {url}".partition(",")
+        parsed = urlsplit(parsed_url.strip())
+        assert parsed_label.strip() == label
+        assert parsed.scheme == "https" and parsed.netloc, (
+            f"Invalid serialized Project-URL target for {label!r}: {parsed_url!r}"
+        )
+
     assert urls == {
         "Homepage": "https://aigengame.xyz/godot-agent/",
-        "CLI, Agent Skill, or MCP?": "https://aigengame.xyz/godot-mcp/",
+        "CLI vs Agent Skill vs MCP Guide": "https://aigengame.xyz/godot-mcp/",
         "AIGen Game Family": "https://aigengame.xyz/",
         "Repository": "https://github.com/aigengame/godot-agent",
         "Issues": "https://github.com/aigengame/godot-agent/issues",
         "Changelog": "https://github.com/aigengame/godot-agent/blob/main/CHANGELOG.md",
     }
-    # PyPI Warehouse rejects Project-URL labels longer than 32 characters.
-    oversized = {label: len(label) for label in urls if len(label) > 32}
-    assert not oversized, f"PyPI Project-URL labels exceed 32 chars: {oversized}"
 
 
 def test_readmes_link_to_dedicated_product_and_mcp_subpages():
