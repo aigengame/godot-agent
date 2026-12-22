@@ -25,7 +25,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://aigengame.xyz/"
+Homepage = "https://aigengame.xyz/godot-agent/"
+"CLI vs Skill vs MCP Guide" = "https://aigengame.xyz/godot-mcp/"
+"AIGen Game Family" = "https://aigengame.xyz/"
 Repository = "https://github.com/aigengame/godot-agent"
 Issues = "https://github.com/aigengame/godot-agent/issues"
 Changelog = "https://github.com/aigengame/godot-agent/blob/main/CHANGELOG.md"

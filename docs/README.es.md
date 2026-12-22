@@ -1,8 +1,8 @@
-<!-- gda-readme-i18n: source=README.md sha256=6db62365af0a3ad431db701c6b0f6553ede0717295ccec53022bad9707bce230 -->
+<!-- gda-readme-i18n: source=README.md sha256=7a999a0c3e077f166daf3312bec32beb7e9795d16ea312da05d015db5ca7904a -->
 
 # gda — Automatización de Godot para agentes de IA
 
-[![gda — Automatización de Godot para agentes de IA](https://raw.githubusercontent.com/aigengame/godot-agent/main/assets/godot-agent-title.png)](https://aigengame.xyz/)
+[![gda — Automatización de Godot para agentes de IA](https://raw.githubusercontent.com/aigengame/godot-agent/main/assets/godot-agent-title.png)](https://aigengame.xyz/godot-agent/)
 
 **Otros idiomas:** [English](../README.md) · [简体中文](README.zh-CN.md) · **Español** · [日本語](README.ja.md)
 
@@ -26,7 +26,7 @@ Dos modos complementarios cubren este flujo de creación y verificación:
 - **Live** — inspecciona y controla el juego en ejecución mediante un daemon por proyecto:
   árbol y estado de runtime, simulación de entrada, captura de frames, registros, errores y rendimiento.
 
-[Descripción del producto](https://aigengame.xyz/) ·
+[Descripción del producto](https://aigengame.xyz/godot-agent/) ·
 [¿CLI, Agent Skill o MCP?](https://aigengame.xyz/godot-mcp/) ·
 [Demos jugables](https://github.com/aigengame/gallery) ·
 [PyPI](https://pypi.org/project/gda/)
@@ -78,7 +78,7 @@ Solo dile a tu agente de IA:
   ocurrió y cómo recuperarse.
 
 Estas capacidades se perfeccionaron mientras
-[se desarrollaba un juego real](https://aigengame.xyz/#showcase); el trabajo quedó documentado
+[se desarrollaba un juego real](https://aigengame.xyz/godot-agent/#showcase); el trabajo quedó documentado
 en un [registro público de dogfooding](https://github.com/aigengame/godot-agent/milestone/10).
 
 <a id="capabilities-at-a-glance"></a>

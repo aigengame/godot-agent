@@ -248,9 +248,15 @@ jobs:
           # assets and leaving a stranded tag-less draft (#84). Both commands
           # are no-ops if already done, so re-running converges to published.
           gh release upload "$RELEASE_TAG" dist/* --clobber --repo "$GITHUB_REPOSITORY"
+          marker="<!-- aigengame-godot-agent-portal-links -->"
+          release_body="$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body)"
+          if [[ "$release_body" != *"$marker"* ]]; then
+            portal_links="$(printf '\n\n%s\n---\n**Product Overview & Showcase:** https://aigengame.xyz/godot-agent/ · **CLI, Agent Skill, or MCP?:** https://aigengame.xyz/godot-mcp/\n' "$marker")"
+            release_body="${release_body}${portal_links}"
+          fi
           # --latest pins the Latest badge to this release even if an earlier
           # draft is published out of order (#87).
-          gh release edit "$RELEASE_TAG" --draft=false --latest --repo "$GITHUB_REPOSITORY"
+          gh release edit "$RELEASE_TAG" --notes "$release_body" --draft=false --latest --repo "$GITHUB_REPOSITORY"
 
   release-pr:
     name: Maintain release PR
